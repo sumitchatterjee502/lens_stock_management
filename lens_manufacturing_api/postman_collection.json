@@ -1,0 +1,1288 @@
+{
+  "info": {
+    "name": "Lens Manufacturing API",
+    "description": "Complete API collection for Lens Manufacturing Inventory System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Basic Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            }
+          }
+        },
+        {
+          "name": "Detailed Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.responseData && jsonData.responseData.accessToken) {",
+                  "    pm.collectionVariables.set('accessToken', jsonData.responseData.accessToken);",
+                  "} else if (jsonData.data && jsonData.data.accessToken) {",
+                  "    pm.collectionVariables.set('accessToken', jsonData.data.accessToken);",
+                  "} else if (jsonData.accessToken) {",
+                  "    pm.collectionVariables.set('accessToken', jsonData.accessToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@lensmanufacturing.com\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/auth/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "auth", "profile"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Management",
+      "item": [
+        {
+          "name": "Create Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"subadmin@example.com\",\n  \"password\": \"SecurePass123\",\n  \"roleIds\": [2]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/admins",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "admins"]
+            }
+          }
+        },
+        {
+          "name": "Get All Admins",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/admins",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "admins"]
+            }
+          }
+        },
+        {
+          "name": "Get Admin by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/admins/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "admins", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Admin",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"updated@example.com\",\n  \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/admins/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "admins", "2"]
+            }
+          }
+        },
+        {
+          "name": "Assign Roles to Admin",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roleIds\": [2, 3]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/admins/2/roles",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "admins", "2", "roles"]
+            }
+          }
+        },
+        {
+          "name": "Delete Admin",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/admins/2",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "admins", "2"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Role Management",
+      "item": [
+        {
+          "name": "Create Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"inventory_manager\",\n  \"description\": \"Can manage inventory items\",\n  \"isActive\": true,\n  \"permissionIds\": []\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/roles",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "roles"]
+            }
+          }
+        },
+        {
+          "name": "Get All Roles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/roles",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "roles"]
+            }
+          }
+        },
+        {
+          "name": "Get Role by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/roles/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "roles", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated description\",\n  \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/roles/4",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "roles", "4"]
+            }
+          }
+        },
+        {
+          "name": "Assign Permissions to Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissionIds\": [1, 2, 3, 4, 5]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/roles/4/permissions",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "roles", "4", "permissions"]
+            }
+          }
+        },
+        {
+          "name": "Delete Role",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/roles/4",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "roles", "4"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Permission Management",
+      "item": [
+        {
+          "name": "Create Permission",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"inventory:export\",\n  \"module\": \"inventory\",\n  \"action\": \"export\",\n  \"description\": \"Export inventory data\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/permissions",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "permissions"]
+            }
+          }
+        },
+        {
+          "name": "Get All Permissions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/permissions",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "permissions"]
+            }
+          }
+        },
+        {
+          "name": "Get Permissions Grouped by Module",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/permissions/grouped",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "permissions", "grouped"]
+            }
+          }
+        },
+        {
+          "name": "Get Permission by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/permissions/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "permissions", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Permission",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/permissions/20",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "permissions", "20"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coatings",
+      "item": [
+        {
+          "name": "Create Coating",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"GREEN\",\n  \"code\": \"G\",\n  \"status\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/coatings",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "coatings"]
+            }
+          }
+        },
+        {
+          "name": "Get All Coatings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/coatings",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "coatings"]
+            }
+          }
+        },
+        {
+          "name": "Get Coating by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/coatings/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "coatings", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Coating",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"GREEN UPDATED\",\n  \"status\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/coatings/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "coatings", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Coating",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/coatings/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "coatings", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Single Vision\",\n  \"code\": \"SV\",\n  \"status\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "categories"]
+            }
+          }
+        },
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "categories"]
+            }
+          }
+        },
+        {
+          "name": "Get Category by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "categories", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Single Vision Updated\",\n  \"status\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "categories", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "categories", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sub-Categories",
+      "item": [
+        {
+          "name": "Create Sub-Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"BLUECUT GREEN COATING\",\n  \"code\": \"BGC\",\n  \"categoryId\": 1,\n  \"coatingId\": 1,\n  \"status\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-categories"]
+            }
+          }
+        },
+        {
+          "name": "Get All Sub-Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-categories"]
+            }
+          }
+        },
+        {
+          "name": "Get Sub-Category by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-categories", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Sub-Category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"BLUECUT GREEN COATING UPDATED\",\n  \"status\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-categories", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Sub-Category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-categories/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-categories", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sub-Category Images",
+      "item": [
+        {
+          "name": "Upload Sub-Category Image",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "subCategoryId",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "isPrimary",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "true",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-cat-images",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-cat-images"]
+            }
+          }
+        },
+        {
+          "name": "Get All Sub-Category Images",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-cat-images",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-cat-images"]
+            }
+          }
+        },
+        {
+          "name": "Get Images by Sub-Category ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-cat-images?subCategoryId=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-cat-images"],
+              "query": [
+                {
+                  "key": "subCategoryId",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Image by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-cat-images/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-cat-images", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Sub-Category Image",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": "",
+                  "disabled": true
+                },
+                {
+                  "key": "isPrimary",
+                  "value": "false",
+                  "type": "text"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "2",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-cat-images/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-cat-images", "1"]
+            }
+          }
+        },
+        {
+          "name": "Set Image as Primary",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-cat-images/1/set-primary",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-cat-images", "1", "set-primary"]
+            }
+          }
+        },
+        {
+          "name": "Delete Sub-Category Image",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/sub-cat-images/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "sub-cat-images", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Blue Cut Lens -2.00\",\n  \"skuCode\": \"BCL-200-SV-G\",\n  \"skuName\": \"Blue Cut Lens Single Vision Green\",\n  \"description\": \"High quality blue cut lens\",\n  \"details\": \"Anti-reflective coating, UV protection\",\n  \"groupName\": \"Blue Cut\",\n  \"coatingId\": 1,\n  \"categoryId\": 1,\n  \"subCategoryId\": 1,\n  \"barCodeNo\": \"8901234567890\",\n  \"qty\": 100,\n  \"price\": 250.00,\n  \"eyeType\": \"BOTH\",\n  \"sph\": -2.00,\n  \"cyl\": 0,\n  \"add\": 0,\n  \"axis\": 0,\n  \"shortfall\": 10,\n  \"status\": true,\n  \"importType\": \"manual\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products"]
+            }
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/products",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products"]
+            }
+          }
+        },
+        {
+          "name": "Get Products with Pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/products?page=1&limit=10&sortBy=createdAt&sortOrder=DESC",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "DESC"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Products (Global Search)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/products?search=blue",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "blue"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Products (Field Filters)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/products?name=Blue&skuCode=BCL&coatingId=1&categoryId=1&status=true&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products"],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Blue"
+                },
+                {
+                  "key": "skuCode",
+                  "value": "BCL"
+                },
+                {
+                  "key": "coatingId",
+                  "value": "1"
+                },
+                {
+                  "key": "categoryId",
+                  "value": "1"
+                },
+                {
+                  "key": "status",
+                  "value": "true"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/products/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Blue Cut Lens -2.00 Updated\",\n  \"qty\": 150,\n  \"status\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/products/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Product Price (with reason)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 275.00,\n  \"priceChangeReason\": \"Annual price revision\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/products/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/products/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "products", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Price Change Logs",
+      "item": [
+        {
+          "name": "Get All Price Change Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/price-change-logs",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "price-change-logs"]
+            }
+          }
+        },
+        {
+          "name": "Get Price Change Logs with Filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/price-change-logs?productId=1&startDate=2024-01-01&endDate=2024-12-31&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "price-change-logs"],
+              "query": [
+                {
+                  "key": "productId",
+                  "value": "1"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Price Change Logs by Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/price-change-logs/product/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "price-change-logs", "product", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Price Trend for Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/price-change-logs/product/1/trend",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "price-change-logs", "product", "1", "trend"]
+            }
+          }
+        },
+        {
+          "name": "Get Top Changed Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/price-change-logs/top-changed?limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "price-change-logs", "top-changed"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activity Logs",
+      "item": [
+        {
+          "name": "Get All Activity Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/activity-logs",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "activity-logs"]
+            }
+          }
+        },
+        {
+          "name": "Get Activity Logs with Filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/activity-logs?adminId=1&action=CREATE&module=products&startDate=2024-01-01&endDate=2024-12-31&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "activity-logs"],
+              "query": [
+                {
+                  "key": "adminId",
+                  "value": "1"
+                },
+                {
+                  "key": "action",
+                  "value": "CREATE"
+                },
+                {
+                  "key": "module",
+                  "value": "products"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2024-01-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2024-12-31"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Activity Log by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/activity-logs/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "activity-logs", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Available Modules",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/activity-logs/modules",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "activity-logs", "modules"]
+            }
+          }
+        },
+        {
+          "name": "Get Admin Activity",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/activity-logs/admin/1?limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "activity-logs", "admin", "1"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Banners",
+      "item": [
+        {
+          "name": "Create Banner",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "description": "Banner image (required). Field name must be 'image'."
+                },
+                {
+                  "key": "status",
+                  "value": "true",
+                  "type": "text",
+                  "description": "Optional. true = active, false = inactive"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/banners",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "banners"]
+            },
+            "description": "Upload a banner. Requires permission: banner:create. Auth: Bearer token (run Login first)."
+          }
+        },
+        {
+          "name": "Get All Banners",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/banners",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "banners"]
+            },
+            "description": "Requires permission: banner:read."
+          }
+        },
+        {
+          "name": "Get Banner by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/banners/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "banners", "1"]
+            },
+            "description": "Requires permission: banner:read."
+          }
+        },
+        {
+          "name": "Update Banner",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": [],
+                  "description": "Optional. New banner image."
+                },
+                {
+                  "key": "status",
+                  "value": "true",
+                  "type": "text",
+                  "description": "Optional. true/false"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/banners/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "banners", "1"]
+            },
+            "description": "Requires permission: banner:update."
+          }
+        },
+        {
+          "name": "Delete Banner",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/banners/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "banners", "1"]
+            },
+            "description": "Requires permission: banner:delete. Returns 204 No Content."
+          }
+        }
+      ]
+    }
+  ]
+}
